@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fogos Condomínio Flex</title>
-<meta name="claude:search" content="Loja de fogos de artifício com entrega no Condomínio Flex. O morador escolhe produtos, informa nome, apartamento e bloco e paga por Pix com QR Code. Inclui painel administrativo com visão geral, pedidos, carteira e produtos. Fotos dos produtos sobre um céu noturno com fogos, em azul, amarelo e vermelho.">
+<title>Loja Alecrim</title>
+<meta name="claude:search" content="Loja Alecrim, loja de fogos de artifício com entrega no Condomínio Flex. O morador escolhe produtos, informa nome, apartamento e bloco e paga por Pix com QR Code. Inclui painel administrativo com visão geral, pedidos, carteira e produtos. Fotos dos produtos sobre um céu noturno com fogos, em azul, amarelo e vermelho.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--night:#0b0736;--deep:#060320;--card:#0a0628;--line:#3a48c8;--ink:#fff;--soft:#c3c9f2;--gold:#ffd21f;--red:#e3122b;color-scheme:dark}
@@ -64,7 +64,7 @@ footer{background:var(--deep);padding-block:28px 110px;font-size:15px}footer a{c
 #qr{background:#fff;padding:12px;border-radius:10px;width:min(240px,70vw);margin:auto}#qr svg{display:block;width:100%;height:auto}
 #cola{font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:var(--night);padding:10px;border-radius:8px;max-height:84px;overflow:auto}
 </style>
-<header id="hero"><div class="w"><div class="row sp"><span class="brand">Condomínio Flex</span><button class="g" id="track" data-a="track" hidden>Meu pedido</button></div>
+<header id="hero"><div class="w"><div class="row sp"><span class="brand">Loja Alecrim</span><button class="g" id="track" data-a="track" hidden>Meu pedido</button></div>
 <div class="hg"><div class="col" style="justify-items:inherit"><h1><span>Fogos de</span><span>artifício</span></h1><p class="sub">Alegria, cor e diversão em qualquer ocasião!</p><p class="ds">Escolha, pague no Pix e receba no seu apartamento. Entrega só para moradores do Condomínio Flex.</p><div class="bd"><span>Qualidade garantida</span><span>Pague no Pix</span><span>Entrega no seu bloco</span></div></div><img src="fotos/vitrine.webp" width="1400" height="800" alt="Fogos da loja sobre um pódio iluminado"></div></div></header>
 <div class="w"><div id="grid"></div></div>
 <footer><div class="w col"><p>Venda somente para maiores de 18 anos. Use em área aberta, longe de pessoas, animais e rede elétrica. Nunca reacenda um fogo que falhou.</p>
@@ -94,7 +94,7 @@ footer{background:var(--deep);padding-block:28px 110px;font-size:15px}footer a{c
 .li{display:flex;justify-content:space-between;gap:12px;padding-block:10px;border-bottom:1px solid var(--line);align-items:center}
 .pr{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}.pr img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#0a0e33}
 </style>
-<div class="top"><div class="w"><div class="row sp"><h1>Painel da loja</h1><div class="row"><a href="#loja">Ver loja</a><button class="g" data-a="logout" id="out" style="color:#fff" hidden>Sair</button></div></div>
+<div class="top"><div class="w"><div class="row sp"><h1>Painel Loja Alecrim</h1><div class="row"><a href="#loja">Ver loja</a><button class="g" data-a="logout" id="out" style="color:#fff" hidden>Sair</button></div></div>
 <div id="tabs" role="tablist"></div></div></div>
 <div class="w" id="pv"></div>
 </main>
@@ -108,7 +108,7 @@ footer{background:var(--deep);padding-block:28px 110px;font-size:15px}footer a{c
 <script>
 {
 const CFG=window.LOJA||{}, LIVE=!!CFG.url;
-const PIX={key:'+5511910467175',show:'(11) 91046-7175',name:'FOGOS CONDOMINIO FLEX',city:'SAO PAULO'}, WA='5511978378678';
+const PIX={key:'+5511910467175',show:'(11) 91046-7175',name:'LOJA ALECRIM',city:'SAO PAULO'}, WA='5511978378678';
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const cents=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*100)||0};
@@ -181,7 +181,7 @@ function pixCode(total,code){
 }
 const lines=o=>o.items.map(i=>`${i.qty}x ${i.name}${i.label?' ('+i.label.toLowerCase()+')':''}`);
 const waLink=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
-const waOrder=o=>waLink(WA,`Olá! Fiz o Pix do pedido *${o.code}*.\n\n${lines(o).join('\n')}\n\n*Total: ${brl(o.total)}*\nNome: ${o.name}\nBloco: ${o.bloco} · Ap: ${o.ap}\nCondomínio Flex\n\nVou enviar o comprovante aqui.`);
+const waOrder=o=>waLink(WA,`Olá, Loja Alecrim! Fiz o Pix do pedido *${o.code}*.\n\n${lines(o).join('\n')}\n\n*Total: ${brl(o.total)}*\nNome: ${o.name}\nBloco: ${o.bloco} · Ap: ${o.ap}\nCondomínio Flex\n\nVou enviar o comprovante aqui.`);
 
 /* ---------- loja ---------- */
 let P=[],pick={},cart=ls.get('cart',{}),last=ls.get('last',null),step='cart';
@@ -221,7 +221,7 @@ let tab='inicio',O=[],M=[],flt='abertos',busca='',sig='';
 const bal=()=>O.filter(o=>PAID.includes(o.status)).reduce((a,o)=>a+o.total,0)+M.reduce((a,m)=>a+(m.kind=='entrada'?m.amount:-m.amount),0);
 const pill=s=>`<span class="st ${s}">${ST[s]}</span>`;
 const same=(a,b)=>new Date(a).toDateString()==new Date(b).toDateString();
-function tabs(){const n=O.filter(o=>o.status=='conferir').length;$('tabs').innerHTML=api.authed()?Object.entries(TABS).map(([k,v])=>`<button role="tab" data-a="tab" data-t="${k}" aria-selected="${k==tab}">${v}${k=='pedidos'&&n?` (${n})`:''}</button>`).join(''):'';$('out').hidden=!LIVE||!api.authed();document.title=(n&&!$('panel').hidden?`(${n}) `:'')+'Fogos Condomínio Flex'}
+function tabs(){const n=O.filter(o=>o.status=='conferir').length;$('tabs').innerHTML=api.authed()?Object.entries(TABS).map(([k,v])=>`<button role="tab" data-a="tab" data-t="${k}" aria-selected="${k==tab}">${v}${k=='pedidos'&&n?` (${n})`:''}</button>`).join(''):'';$('out').hidden=!LIVE||!api.authed();document.title=(n&&!$('panel').hidden?`(${n}) `:'')+'Loja Alecrim'}
 function card(o){
   const nx={aguardando:['pago','Confirmar Pix'],conferir:['pago','Confirmar Pix'],pago:['entrega','Saiu para entrega'],entrega:['entregue','Marcar entregue']}[o.status];
   const t={pago:'Pix confirmado! Já estamos separando seu pedido',entrega:'Seu pedido saiu para entrega',entregue:'Pedido entregue. Obrigado'}[o.status]||'Recebemos seu pedido';
