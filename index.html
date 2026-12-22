@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fogos Condomínio Flex</title>
+<meta name="claude:search" content="Loja de fogos de artifício com entrega no Condomínio Flex. O morador escolhe produtos, informa nome, apartamento e bloco e paga por Pix com QR Code. Inclui painel administrativo com visão geral, pedidos, carteira e produtos. Fotos dos produtos sobre um céu noturno com fogos, em azul, amarelo e vermelho.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b0736;--deep:#060320;--card:#0a0628;--line:#3a48c8;--ink:#fff;--soft:#c3c9f2;--gold:#ffd21f;--red:#e3122b;color-scheme:dark}
+body.adm{--night:#f4f4f1;--deep:#0a0e33;--card:#fff;--line:#d9d9d2;--ink:#12153a;--soft:#5a5d78;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,.btn{font:600 16px/1.2 Barlow,sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:8px;background:var(--gold);color:#12153a;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.g,.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.r{background:var(--red);color:#fff}.btn.wa{background:#1fa855;color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #6f8bff;outline-offset:2px}
+input,select{font:16px Barlow,sans-serif;width:100%;min-height:46px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--night);color:var(--ink)}
+label{display:block;font-weight:600;font-size:15px}label>input,label>select{margin-top:4px;font-weight:400}
+label.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500}label.ck input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--red)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.col{display:grid;gap:14px}
+.soft{color:var(--soft)}.err{color:#ff8b95;font-weight:600}.adm .err{color:#b3001b}[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+#demo{background:var(--gold);color:#12153a;font-size:14px;font-weight:600;padding:8px 0}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(480px,100%);max-width:100%;border-radius:14px}
+dialog::backdrop{background:#03051acc}dialog>div{padding:20px;display:grid;gap:16px}
+#cx{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:0}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#12153a;padding:10px 18px;border-radius:8px;font-weight:600;z-index:9;box-shadow:0 6px 24px #0008}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="demo" hidden><div class="w">Prévia: os pedidos ficam só neste aparelho. Não pague por aqui.</div></div>
+
+<main id="shop">
+<style>
+#shop{background:radial-gradient(90% 700px at 50% 900px,#3a1c9c,#0000),linear-gradient(#0b0736,#1a0f63 60%,#0b0736)}
+#hero{background:linear-gradient(#07042a55,#0b073600 40%,#0b0736 97%),url(fotos/ceu.webp) center top/cover #0b0736}
+#hero .w{padding-block:18px 26px}#hero .g{background:#060320cc}
+.hg{display:grid;gap:14px;text-align:center;justify-items:center;margin-top:14px}
+#hero h1{font-size:clamp(48px,16.5vw,104px);white-space:nowrap;line-height:.88;text-transform:uppercase;transform:rotate(-2deg);filter:drop-shadow(0 3px 0 #06021d) drop-shadow(0 6px 16px #000)}
+#hero h1 span{display:block;padding:.04em .1em;background:linear-gradient(#fff 20%,#c4cbe0 48%,#7d87a8 54%,#f3f6ff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero h1 span+span{background-image:linear-gradient(#fff3a0 15%,#ffc81e 48%,#e98b00 56%,#ffe14a 82%)}
+#hero .sub{font:italic 800 clamp(20px,5.4vw,30px)/1.1 "Barlow Condensed",Impact,sans-serif;color:var(--gold);text-shadow:0 2px 0 #000,0 0 14px #000}
+#hero .ds{font-size:17px;max-width:32em;text-shadow:0 1px 8px #000}
+#hero img{width:min(100%,720px);height:auto;display:block}
+.bd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bd span{background:#08040f;border:2px solid #c99a2e;border-radius:99px;color:#ffe27a;font-weight:700;font-size:15px;padding:6px 14px}
+@media(min-width:900px){#hero h1{font-size:clamp(72px,8vw,100px)}.hg{grid-template-columns:1fr 1.15fr;text-align:left;justify-items:start;align-items:center}.bd{justify-content:flex-start}}
+.brand{font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-block:26px 130px}
+.p{background:var(--card);border-radius:14px;border:2px solid #3d7bff;box-shadow:0 0 6px #7fb0ff,0 0 22px #2b4dffaa,inset 0 0 14px #2b4dff55;overflow:hidden;display:flex;flex-direction:column}
+.p .ph{padding:0;border-radius:0;background:#0a0e33;display:block}.p img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:2px solid #ffb46b;box-shadow:0 0 12px #ff9a4a}
+#zoom{background:none;width:min(94vw,78vh)}#zoom img{width:100%;display:block;border-radius:12px}#zoom button{width:100%;margin-top:8px}
+.p>div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.p h3{font-size:28px;color:var(--gold);text-shadow:0 2px 0 #000}.p .buy{margin-top:auto}
+.price{border-radius:3px;box-shadow:0 0 14px #e3122b99;font:italic 800 34px/1 "Barlow Condensed",Impact,sans-serif;background:var(--red);color:#fff;padding:6px 12px 7px;transform:skewX(-6deg);display:inline-block}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{background:transparent;color:var(--ink);border:1px solid #5662c4;padding:8px 12px}
+.opts button[aria-pressed=true]{background:#fff;color:#12153a;border-color:#fff}
+.off{opacity:.65}
+@media(max-width:560px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p>div{padding:12px 10px;gap:10px}.p h3{font-size:23px}.p .soft{font-size:14px;line-height:1.35}.opts{gap:6px}.opts button{flex:1 1 100%;font-size:14px;padding:6px}.price{border-radius:3px;box-shadow:0 0 14px #e3122b99;font-size:28px;padding:4px 8px 5px}.p .buy{display:grid;justify-content:stretch}.p .buy button,.p .buy .btn{width:100%}.p .price{border-radius:3px;box-shadow:0 0 14px #e3122b99;justify-self:start;margin-left:3px}}
+#bar{position:fixed;inset:auto 0 0;background:linear-gradient(90deg,#b3061c,#f01c34);box-shadow:0 -4px 24px #e3122b88;z-index:5;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+#bar button{background:#fff}
+footer{background:var(--deep);padding-block:28px 110px;font-size:15px}footer a{color:var(--gold)}
+.q{display:flex;align-items:center;gap:4px}.q button{width:44px;padding:0;background:transparent;color:var(--ink);border:1px solid var(--line)}.q b{min-width:28px;text-align:center}
+.it{display:grid;grid-template-columns:1fr auto;gap:8px;padding-block:12px;border-bottom:1px solid var(--line)}
+#qr{background:#fff;padding:12px;border-radius:10px;width:min(240px,70vw);margin:auto}#qr svg{display:block;width:100%;height:auto}
+#cola{font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:var(--night);padding:10px;border-radius:8px;max-height:84px;overflow:auto}
+</style>
+<header id="hero"><div class="w"><div class="row sp"><span class="brand">Condomínio Flex</span><button class="g" id="track" data-a="track" hidden>Meu pedido</button></div>
+<div class="hg"><div class="col" style="justify-items:inherit"><h1><span>Fogos de</span><span>artifício</span></h1><p class="sub">Alegria, cor e diversão em qualquer ocasião!</p><p class="ds">Escolha, pague no Pix e receba no seu apartamento. Entrega só para moradores do Condomínio Flex.</p><div class="bd"><span>Qualidade garantida</span><span>Pague no Pix</span><span>Entrega no seu bloco</span></div></div><img src="fotos/vitrine.webp" width="1400" height="800" alt="Fogos da loja sobre um pódio iluminado"></div></div></header>
+<div class="w"><div id="grid"></div></div>
+<footer><div class="w col"><p>Venda somente para maiores de 18 anos. Use em área aberta, longe de pessoas, animais e rede elétrica. Nunca reacenda um fogo que falhou.</p>
+<p>Imagens ilustrativas. Marca e embalagem podem variar.</p>
+<p>Dúvidas: <a target="_blank" rel="noopener" href="https://wa.me/5511978378678">WhatsApp (11) 97837-8678</a></p><p><a href="#painel">Área do administrador</a></p></div></footer>
+<div id="bar" hidden><div class="w row sp"><b id="barT"></b><button data-a="cart">Ver carrinho</button></div></div>
+</main>
+
+<main id="panel" hidden>
+<style>
+.top{background:var(--deep);color:#fff}.top .w{padding-block:14px 0}.top h1{font-size:30px}.top a{color:#fff}
+#tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px}#tabs button{background:transparent;color:#c3c9f2;border-radius:8px 8px 0 0;flex:none;padding:10px 14px}
+#tabs button[aria-selected=true]{background:var(--night);color:#12153a}
+#pv{padding-block:22px 60px;display:grid;gap:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box h2{font-size:26px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.k .box{padding:14px 16px}
+.k b{display:block;font:italic 800 34px/1.1 "Barlow Condensed",Impact,sans-serif}.k .hot{background:var(--red);color:#fff;border-color:var(--red)}.k .hot span{color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.b7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:190px;margin-top:14px}
+.b7 div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px}.b7 i{display:block;background:#2b37c9;border-radius:4px 4px 0 0;min-height:2px}
+.hb{margin-top:12px}.hb i{display:block;height:10px;border-radius:0 4px 4px 0;background:#2b37c9;margin-top:4px}
+.st{font-size:14px;font-weight:700;padding:3px 10px;border-radius:6px;background:#e6e6df;color:#12153a}
+.st.conferir{background:var(--red);color:#fff}.st.pago{background:var(--gold)}.st.entrega{background:#d5dafe}.st.entregue{background:#cdeed8}
+.o{display:grid;gap:10px}.o h3{font-size:24px}
+.sald{background:var(--deep);color:#fff}.sald b{font:italic 800 clamp(48px,11vw,76px)/1 "Barlow Condensed",Impact,sans-serif;color:var(--gold);display:block}.sald .soft{color:#c3c9f2}
+.li{display:flex;justify-content:space-between;gap:12px;padding-block:10px;border-bottom:1px solid var(--line);align-items:center}
+.pr{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}.pr img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#0a0e33}
+</style>
+<div class="top"><div class="w"><div class="row sp"><h1>Painel da loja</h1><div class="row"><a href="#loja">Ver loja</a><button class="g" data-a="logout" id="out" style="color:#fff" hidden>Sair</button></div></div>
+<div id="tabs" role="tablist"></div></div></div>
+<div class="w" id="pv"></div>
+</main>
+
+<dialog id="cx" aria-label="Carrinho e pagamento"><div id="cxb"></div></dialog>
+<dialog id="dg"><div id="dgb"></div></dialog>
+<dialog id="zoom" aria-label="Foto do produto"><img id="zi" alt="" data-a="zclose"><button data-a="zclose">Fechar</button></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="qrcode.js"></script><script src="config.js"></script>
+<script>
+{
+const CFG=window.LOJA||{}, LIVE=!!CFG.url;
+const PIX={key:'+5511910467175',show:'(11) 91046-7175',name:'FOGOS CONDOMINIO FLEX',city:'SAO PAULO'}, WA='5511978378678';
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const cents=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*100)||0};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('flex.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('flex.'+k,JSON.stringify(v))}catch{}}};
+const when=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const ST={aguardando:'Aguardando Pix',conferir:'Conferir Pix',pago:'Pago, separar',entrega:'Saiu para entrega',entregue:'Entregue',cancelado:'Cancelado'};
+const PAID=['pago','entrega','entregue'];
+let toastT;const toast=m=>{const t=$('toast');(document.querySelector('dialog[open]')||document.body).append(t);t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3000)};
+
+/* ---------- dados ---------- */
+const SEED=[
+{"id": "dupla", "name": "Foguete Dupla Alegria", "descr": "Fogos Gaúcho, com base de lançamento", "options": [{"id": "a", "label": "Caixa com 6", "price": 8000}], "pos": 1, "active": true, "photo": "fotos/dupla.webp"},
+{"id": "f12x1", "name": "Foguete 12x1", "descr": "Apollo Fogos, com base de lançamento", "options": [{"id": "a", "label": "Caixa com 6", "price": 7000}], "pos": 2, "active": true, "photo": "fotos/f12x1.webp"},
+{"id": "f19x4", "name": "Foguete 19x4", "descr": "Apollo Fogos, com base de lançamento", "options": [{"id": "a", "label": "Caixa com 6", "price": 10000}], "pos": 3, "active": true, "photo": "fotos/f19x4.webp"},
+{"id": "vulcao", "name": "Vulcão", "descr": "Fogos Karajá", "options": [{"id": "a", "label": "Caixa com 2", "price": 5000}, {"id": "b", "label": "Unidade", "price": 2500}], "pos": 4, "active": true, "photo": "fotos/vulcao.webp"},
+{"id": "arvore", "name": "Árvore de Natal", "descr": "Fogo de artifício", "options": [{"id": "a", "label": "Caixa com 6", "price": 3000}, {"id": "b", "label": "Unidade", "price": 500}], "pos": 5, "active": true, "photo": "fotos/arvore.webp"},
+{"id": "chuva", "name": "Chuva de Crackling", "descr": "Cores Crisantes, Fogos Ouro", "options": [{"id": "a", "label": "Pacote com 4", "price": 5500}, {"id": "b", "label": "Unidade", "price": 1500}], "pos": 6, "active": true, "photo": "fotos/chuva.webp"},
+{"id": "cand30", "name": "Candela 30 disparos", "descr": "Fogos Gaúcho", "options": [{"id": "a", "label": "Pacote com 12", "price": 5000}, {"id": "b", "label": "Unidade", "price": 500}], "pos": 7, "active": true, "photo": "fotos/cand30.webp"},
+{"id": "cand10", "name": "Candela 10 disparos", "descr": "Fogos Gaúcho", "options": [{"id": "a", "label": "Pacote com 12", "price": 3000}, {"id": "b", "label": "Unidade", "price": 300}], "pos": 8, "active": true, "photo": "fotos/cand10.webp"},
+{"id": "apito", "name": "Apito com Vara", "descr": "Cores, União Fogos", "options": [{"id": "a", "label": "Pacote com 12", "price": 3000}, {"id": "b", "label": "Unidade", "price": 300}], "pos": 9, "active": true, "photo": "fotos/apito.webp"},
+{"id": "borg", "name": "Bomba Borginho nº 4", "descr": "Especial Batom", "options": [{"id": "a", "label": "Caixa com 20", "price": 3000}, {"id": "b", "label": "Unidade", "price": 200}], "pos": 10, "active": true, "photo": "fotos/borg.webp"},
+{"id": "traque", "name": "Traques Prata", "descr": "Bombinha palito", "options": [{"id": "a", "label": "Caixa com 30", "price": 1000}], "pos": 11, "active": true, "photo": "fotos/traque.webp"},
+{"id": "fantas", "name": "Fantasminha", "descr": "Estralinho / birimbinha", "options": [{"id": "a", "label": "Caixa com 20", "price": 400}], "pos": 12, "active": true, "photo": "fotos/fantas.webp"}];
+const uid=()=>crypto.randomUUID();
+function demoOrders(){
+  const mk=(h,name,ap,bloco,status,its)=>{const items=its.map(([p,o,qty])=>{const x=SEED.find(s=>s.id==p),y=x.options[o];return{name:x.name,label:y.label,price:y.price,qty}});const t=new Date(Date.now()-h*36e5).toISOString();
+    return{id:uid(),token:uid(),code:'EX'+(1000+h),created_at:t,paid_at:PAID.includes(status)?t:null,name,ap,bloco,phone:'',items,total:items.reduce((a,i)=>a+i.price*i.qty,0),status}};
+  return[mk(0,'Exemplo Ana','42','B','conferir',[['chuva',0,1],['cand30',1,3]]),mk(2,'Exemplo Bruno','101','A','pago',[['f12x1',0,1]]),mk(26,'Exemplo Carla','73','C','entregue',[['cand10',0,1],['fantas',0,3]]),mk(51,'Exemplo Diego','12','A','entregue',[['vulcao',0,2]]),mk(98,'Exemplo Elisa','55','B','entregue',[['arvore',0,2]])];
+}
+const Demo=(()=>{
+  let d=ls.get('demo3',null)||{products:SEED,orders:demoOrders(),moves:[]};const sv=()=>ls.set('demo3',d),cp=x=>structuredClone(x);
+  return{products:async()=>cp(d.products),
+  async createOrder(o){let total=0;const items=o.items.map(i=>{const p=d.products.find(x=>x.id==i.product&&x.active),y=p?.options.find(x=>x.id==i.option);if(!y)throw Error('Um produto saiu de venda. Atualize o carrinho.');total+=y.price*i.qty;return{name:p.name,label:y.label,price:y.price,qty:i.qty}});
+    const r={id:uid(),token:uid(),code:'FX'+uid().slice(0,6).toUpperCase(),created_at:new Date().toISOString(),paid_at:null,name:o.name,ap:o.ap,bloco:o.bloco,phone:o.phone,items,total,status:'aguardando'};d.orders.unshift(r);sv();return cp(r)},
+  async claim(t){const o=d.orders.find(x=>x.token==t);if(o?.status=='aguardando'){o.status='conferir';sv()}return o?.status},
+  async status(t){return d.orders.find(x=>x.token==t)?.status},
+  authed:()=>true,orders:async()=>cp(d.orders),moves:async()=>cp(d.moves),
+  async setStatus(id,p){Object.assign(d.orders.find(x=>x.id==id),p);sv()},
+  async addMove(m){d.moves.unshift({id:uid(),created_at:new Date().toISOString(),...m});sv()},async delMove(id){d.moves=d.moves.filter(m=>m.id!=id);sv()},
+  async saveProduct(p){const i=d.products.findIndex(x=>x.id==p.id);i<0?d.products.push(p):d.products[i]=p;sv()},async delProduct(id){d.products=d.products.filter(p=>p.id!=id);sv()}}
+})();
+const Live=(()=>{
+  let s=ls.get('sess',null);const keep=x=>{s=x&&{a:x.access_token,r:x.refresh_token,e:Date.now()+(x.expires_in-60)*1000};ls.set('sess',s)};
+  const call=async(path,method='GET',body,auth,head)=>{
+    if(auth&&s&&Date.now()>s.e){const r=await fetch(CFG.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.r})});if(r.ok)keep(await r.json());else if(r.status<500){keep(null);throw Error('Sua sessão acabou. Entre de novo.')}}
+    const h={apikey:CFG.key,'Content-Type':'application/json',...head};if(auth&&s)h.Authorization='Bearer '+s.a;
+    let r;try{r=await fetch(CFG.url+path,{method,headers:h,body:body&&JSON.stringify(body)})}catch{throw Error('Sem conexão. Tente de novo.')}
+    const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok){if(auth&&r.status==401)keep(null);throw Error(j?.message||j?.msg||j?.error_description||'Erro '+r.status)}return j};
+  const db=(p,m,b,h)=>call('/rest/v1/'+p,m,b,true,h),rpc=(f,b)=>call('/rest/v1/rpc/'+f,'POST',b);
+  return{products:()=>call('/rest/v1/products?select=*&order=pos'),
+  createOrder:o=>rpc('create_order',{p_name:o.name,p_ap:o.ap,p_bloco:o.bloco,p_phone:o.phone,p_items:o.items}),
+  claim:t=>rpc('claim_paid',{p_token:t}),status:t=>rpc('order_status',{p_token:t}),
+  authed:()=>!!s,
+  async login(email,password){keep(await call('/auth/v1/token?grant_type=password','POST',{email,password}));if(!await db('rpc/is_admin','POST',{})){keep(null);throw Error('Este e-mail não é administrador.')}},
+  async signup(email,password){const r=await call('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin),'POST',{email,password});if(r.access_token){keep(r);return true}},
+  logout:()=>keep(null),
+  async orders(){let out=[],p;do{p=await db('orders?select=*&order=created_at.desc,id&limit=1000&offset='+out.length);out=out.concat(p)}while(p.length==1000);return out},
+  moves:()=>db('moves?select=*&order=created_at.desc'),
+  setStatus:(id,p)=>db('orders?id=eq.'+id,'PATCH',p),addMove:m=>db('moves','POST',m),delMove:id=>db('moves?id=eq.'+id,'DELETE'),
+  saveProduct:p=>db('products','POST',p,{Prefer:'resolution=merge-duplicates'}),delProduct:id=>db('products?id=eq.'+encodeURIComponent(id),'DELETE')}
+})();
+const api=LIVE?Live:Demo;
+
+/* ---------- Pix (BR Code) ---------- */
+function pixCode(total,code){
+  const f=(i,v)=>i+String(v.length).padStart(2,'0')+v;
+  const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.key))+f('52','0000')+f('53','986')+f('54',(total/100).toFixed(2))+f('58','BR')+f('59',PIX.name)+f('60',PIX.city)+f('62',f('05',code))+'6304';
+  let c=0xFFFF;for(const ch of s){c^=ch.charCodeAt()<<8;for(let i=0;i<8;i++)c=(c&0x8000?c<<1^0x1021:c<<1)&0xFFFF}
+  return s+c.toString(16).toUpperCase().padStart(4,'0');
+}
+const lines=o=>o.items.map(i=>`${i.qty}x ${i.name}${i.label?' ('+i.label.toLowerCase()+')':''}`);
+const waLink=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+const waOrder=o=>waLink(WA,`Olá! Fiz o Pix do pedido *${o.code}*.\n\n${lines(o).join('\n')}\n\n*Total: ${brl(o.total)}*\nNome: ${o.name}\nBloco: ${o.bloco} · Ap: ${o.ap}\nCondomínio Flex\n\nVou enviar o comprovante aqui.`);
+
+/* ---------- loja ---------- */
+let P=[],pick={},cart=ls.get('cart',{}),last=ls.get('last',null),step='cart';
+const find=k=>{const[a,b]=k.split('|'),p=P.find(x=>x.id==a&&x.active),o=p?.options.find(x=>x.id==b);return o&&{p,o}};
+const total=()=>Object.entries(cart).reduce((t,[k,q])=>{const x=find(k);return t+(x?x.o.price*q:0)},0);
+const units=()=>Object.entries(cart).reduce((t,[k,q])=>t+(find(k)?q:0),0);
+function bar(){const n=units();$('bar').hidden=!n;$('barT').textContent=n+(n>1?' itens · ':' item · ')+brl(total());ls.set('cart',cart);$('track').hidden=!last}
+function grid(){
+  $('grid').innerHTML=P.map(p=>{const has=p.active&&p.options.length,o=has&&(p.options.find(x=>x.id==pick[p.id])||p.options[0]);
+    return`<article class="p ${p.active?'':'off'}"><button class="ph" data-a="zoom" data-s="${esc(p.photo)}" aria-label="Ampliar foto de ${esc(p.name)}"><img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></button><div><div><h3>${esc(p.name)}</h3><p class="soft">${esc(p.descr)}</p></div>
+    ${has&&(p.options.length>1||p.options[0].label!='Unidade')?`<div class="opts">${p.options.map(x=>`<button data-a="opt" data-p="${esc(p.id)}" data-o="${esc(x.id)}" aria-pressed="${x==o}">${esc(x.label)}</button>`).join('')}</div>`:''}
+    <div class="buy row sp">${has?`<span class="price num">${brl(o.price)}</span><button data-a="add" data-k="${esc(p.id+'|'+o.id)}">Adicionar</button>`:!p.active?'<b>Indisponível</b>':`<span>Preço sob consulta</span><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(WA,'Olá! Qual o preço de '+p.name+'?'))}">Perguntar</a>`}</div></div></article>`}).join('')||'<p>Nenhum produto disponível agora.</p>';bar()}
+function cx(){
+  const b=$('cxb'),head=t=>`<div class="row sp"><h2 style="font-size:34px">${t}</h2><button class="g" data-a="close">Fechar</button></div>`;
+  if(step=='cart'){const ks=Object.keys(cart).filter(find);
+    b.innerHTML=head('Carrinho')+(ks.length?`<div>${ks.map(k=>{const{p,o}=find(k);return`<div class="it"><div><b>${esc(p.name)}</b><div class="soft">${esc(o.label)} · ${brl(o.price)}</div></div><div class="q"><button data-a="q" data-k="${esc(k)}" data-n="-1" aria-label="Tirar um">−</button><b>${cart[k]}</b><button data-a="q" data-k="${esc(k)}" data-n="1" aria-label="Pôr mais um">+</button></div></div>`}).join('')}</div><div class="row sp" style="font-size:20px"><b>Total</b><b class="num">${brl(total())}</b></div><button data-a="toform">Continuar</button>`:'<p>Seu carrinho está vazio.</p>')}
+  else if(step=='form'){const f=ls.get('who',{});
+    b.innerHTML=head('Entrega')+`<form id="fo" class="col"><label>Nome<input id="f-name" required minlength="2" maxlength="80" autocomplete="name" value="${esc(f.name)}"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label>Bloco<input id="f-bloco" required maxlength="20" value="${esc(f.bloco)}"></label><label>Apartamento<input id="f-ap" required maxlength="10" value="${esc(f.ap)}"></label></div>
+    <label>Seu WhatsApp (opcional)<input id="f-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="11 90000-0000" value="${esc(f.phone)}"></label>
+    <label class="ck"><input type="checkbox" id="f-flex" required>Moro no Condomínio Flex</label><label class="ck"><input type="checkbox" id="f-18" required>Tenho 18 anos ou mais</label>
+    <p class="err" id="f-err" role="alert"></p><button id="f-go">Pagar ${brl(total())} com Pix</button><button type="button" class="g" data-a="cart">Voltar ao carrinho</button></form>`}
+  else if(step=='pix'){const o=last,code=pixCode(o.total,o.code),q=qrcode(0,'M');q.addData(code);q.make();
+    b.innerHTML=head('Pague com Pix')+`<p>Pedido <b>${esc(o.code)}</b> · <b class="num">${brl(o.total)}</b></p><div id="qr">${q.createSvgTag({scalable:true,margin:2})}</div>
+    <button data-a="copy">Copiar código Pix</button><div id="cola">${esc(code)}</div><p class="soft">Ou use a chave de telefone ${PIX.show}. Confira o nome de quem recebe antes de pagar.</p>
+    <a class="btn wa" id="paid" target="_blank" rel="noopener" href="${esc(waOrder(o))}">Já paguei, avisar no WhatsApp</a>`}
+  else{const o=last,s=o.status,msg={conferir:'Estamos conferindo seu Pix.',pago:'Pix confirmado! Estamos separando seus fogos.',entrega:'Seu pedido está a caminho.',entregue:'Pedido entregue. Boa festa!',cancelado:'Este pedido foi cancelado. Fale com a loja no WhatsApp.'}[s]||'';
+    b.innerHTML=head('Seu pedido')+`<p style="font-size:20px"><b>${esc(msg)}</b></p><div>${lines(o).map(l=>`<div class="it"><span>${esc(l)}</span></div>`).join('')}</div><p>Pedido ${esc(o.code)} · <b>${brl(o.total)}</b><br>${esc(o.name)}, bloco ${esc(o.bloco)}, ap ${esc(o.ap)}</p>
+    <a class="btn wa" target="_blank" rel="noopener" href="${esc(waOrder(o))}">Enviar comprovante no WhatsApp</a><button class="g" data-a="close">Voltar à loja</button>`}
+}
+function open(s){step=s;cx();const d=$('cx');d.open||d.showModal();d.scrollTop=0}
+async function poll(){if(!last||['entregue','cancelado'].includes(last.status))return;try{const s=await api.status(last.token);if(s&&s!=last.status){last.status=s;ls.set('last',last);if($('cx').open&&(step=='done'||step=='pix'))open('done')}}catch{}}
+
+/* ---------- painel ---------- */
+const TABS={inicio:'Visão geral',pedidos:'Pedidos',carteira:'Carteira',produtos:'Produtos'};
+let tab='inicio',O=[],M=[],flt='abertos',busca='',sig='';
+const bal=()=>O.filter(o=>PAID.includes(o.status)).reduce((a,o)=>a+o.total,0)+M.reduce((a,m)=>a+(m.kind=='entrada'?m.amount:-m.amount),0);
+const pill=s=>`<span class="st ${s}">${ST[s]}</span>`;
+const same=(a,b)=>new Date(a).toDateString()==new Date(b).toDateString();
+function tabs(){const n=O.filter(o=>o.status=='conferir').length;$('tabs').innerHTML=api.authed()?Object.entries(TABS).map(([k,v])=>`<button role="tab" data-a="tab" data-t="${k}" aria-selected="${k==tab}">${v}${k=='pedidos'&&n?` (${n})`:''}</button>`).join(''):'';$('out').hidden=!LIVE||!api.authed();document.title=(n&&!$('panel').hidden?`(${n}) `:'')+'Fogos Condomínio Flex'}
+function card(o){
+  const nx={aguardando:['pago','Confirmar Pix'],conferir:['pago','Confirmar Pix'],pago:['entrega','Saiu para entrega'],entrega:['entregue','Marcar entregue']}[o.status];
+  const t={pago:'Pix confirmado! Já estamos separando seu pedido',entrega:'Seu pedido saiu para entrega',entregue:'Pedido entregue. Obrigado'}[o.status]||'Recebemos seu pedido';
+  let ph=o.phone.replace(/\D/g,'');if(ph&&ph.length<=11)ph='55'+ph;
+  return`<article class="box o"><div class="row sp"><h3>Bloco ${esc(o.bloco)} · Ap ${esc(o.ap)}</h3>${pill(o.status)}</div><p>${esc(o.name)} <span class="soft">· ${esc(o.code)} · ${when(o.created_at)}</span></p><p>${lines(o).map(esc).join('<br>')}</p>
+  <div class="row sp"><b class="num" style="font-size:20px">${brl(o.total)}</b><div class="row">${nx?`<button data-a="st" data-id="${esc(o.id)}" data-s="${nx[0]}">${nx[1]}</button>`:''}${ph?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(ph,`Olá, ${o.name}! ${t} (${o.code}, ${brl(o.total)}).`))}">WhatsApp</a>`:''}${['entregue','cancelado'].includes(o.status)?'':`<button class="g" data-a="cancel" data-id="${esc(o.id)}">Cancelar</button>`}</div></div></article>`}
+function olist(){const q=busca.toLowerCase(),F={abertos:o=>['conferir','pago','entrega'].includes(o.status),aguardando:o=>o.status=='aguardando',entregue:o=>o.status=='entregue',cancelado:o=>o.status=='cancelado',todos:()=>1};
+  const l=O.filter(o=>F[flt](o)&&(!q||[o.name,o.code,'bloco '+o.bloco,'ap '+o.ap].join(' ').toLowerCase().includes(q)));$('ol').innerHTML=l.slice(0,200).map(card).join('')||'<p class="soft">Nenhum pedido aqui.</p>'}
+function panel(){
+  tabs();const v=$('pv');
+  if(!api.authed()){v.innerHTML=`<form id="lg" class="box col" style="max-width:420px;width:100%;margin:auto"><h2>Entrar no painel</h2><label>E-mail<input id="l-e" type="email" required autocomplete="username"></label><label>Senha<input id="l-p" type="password" required minlength="8" autocomplete="current-password"></label><p class="err" id="l-err" role="alert"></p><button value="in">Entrar</button><button class="g" value="new">Primeiro acesso: criar senha</button></form>`;return}
+  const paid=O.filter(o=>PAID.includes(o.status)),now=new Date(),sum=l=>l.reduce((a,o)=>a+o.total,0),at=o=>o.paid_at||o.created_at;
+  if(tab=='inicio'){
+    const days=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);return{d,t:sum(paid.filter(o=>same(at(o),d)))}}),mx=Math.max(1,...days.map(d=>d.t)),tp={};
+    paid.forEach(o=>o.items.forEach(i=>tp[i.name]=(tp[i.name]||0)+i.qty));const top=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const conf=O.filter(o=>o.status=='conferir'),dl=O.filter(o=>['pago','entrega'].includes(o.status));
+    v.innerHTML=`${LIVE?'':`<div class="row sp"><span class="soft">Os pedidos "Exemplo" são fictícios.</span><button class="g" data-a="clear">Limpar exemplos</button></div>`}<div class="k"><div class="box ${conf.length?'hot':''}"><b>${conf.length}</b><span class="soft">Pix a conferir</span></div><div class="box"><b>${dl.length}</b><span class="soft">Para entregar</span></div><div class="box"><b class="num">${brl(sum(paid.filter(o=>same(at(o),now))))}</b><span class="soft">Vendas hoje</span></div><div class="box"><b class="num">${brl(paid.length?sum(paid)/paid.length:0)}</b><span class="soft">Média por pedido</span></div></div>
+    <div class="two"><section class="box"><h2>Vendas em 7 dias: ${brl(days.reduce((a,d)=>a+d.t,0))}</h2><div class="b7">${days.map(d=>`<div><span class="num">${d.t?Math.round(d.t/100):''}</span><i style="height:${d.t/mx*70}%"></i><span>${d.d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</span></div>`).join('')}</div><p class="soft" style="font-size:14px">Valores em reais, só Pix confirmado.</p></section>
+    <section class="box"><h2>Mais vendidos</h2>${top.map(([n,q])=>`<div class="hb"><div class="row sp"><span>${esc(n)}</span><b>${q}</b></div><i style="width:${q/top[0][1]*100}%"></i></div>`).join('')||'<p class="soft">Aparecem depois da primeira venda.</p>'}</section></div>
+    <section class="col"><h2 style="font-size:28px">Precisa de você</h2>${conf.concat(dl).slice(0,6).map(card).join('')||'<p class="soft">Tudo em dia. Novos pedidos aparecem aqui.</p>'}</section>`}
+  if(tab=='pedidos'){
+    v.innerHTML=`<div class="two" style="gap:12px"><label>Buscar<input id="b-q" type="search" placeholder="Nome, código, bloco ou ap" value="${esc(busca)}"></label><label>Mostrar<select id="b-f">${Object.entries({abertos:'Em aberto',aguardando:'Aguardando Pix',entregue:'Entregues',cancelado:'Cancelados',todos:'Todos'}).map(([k,t])=>`<option value="${k}" ${k==flt?'selected':''}>${t}</option>`).join('')}</select></label></div><div id="ol" class="col"></div>`;olist()}
+  if(tab=='carteira'){
+    const pend=sum(O.filter(o=>o.status=='conferir')),h=paid.map(o=>({t:at(o),d:`${o.code} · ${o.name}`,a:o.total})).concat(M.map(m=>({t:m.created_at,d:m.descr,a:m.kind=='entrada'?m.amount:-m.amount,id:m.id}))).sort((a,b)=>new Date(b.t)-new Date(a.t));
+    v.innerHTML=`<section class="box sald"><span class="soft">Saldo da loja</span><b class="num">${brl(bal())}</b><p class="soft">Mais ${brl(pend)} em Pix a conferir. É um controle das vendas: o dinheiro está na conta da sua chave Pix.</p><div class="row" style="margin-top:14px"><button data-a="move" data-k="saida">Lançar saída</button><button class="g" style="color:#fff;border-color:#5662c4" data-a="move" data-k="entrada">Lançar entrada</button></div></section>
+    <section class="box"><h2>Extrato</h2>${h.slice(0,200).map(x=>`<div class="li"><div>${esc(x.d)}<div class="soft" style="font-size:14px">${when(x.t)}</div></div><div class="row"><b class="num">${x.a<0?'−':'+'} ${brl(Math.abs(x.a))}</b>${x.id?`<button class="g" data-a="delmove" data-id="${esc(x.id)}">Apagar</button>`:''}</div></div>`).join('')||'<p class="soft">Os Pix confirmados aparecem aqui.</p>'}</section>`}
+  if(tab=='produtos')v.innerHTML=`<div><button data-a="edit" data-id="">Novo produto</button></div>${P.map(p=>`<article class="box pr"><img src="${esc(p.photo)}" alt=""><div class="col" style="gap:8px"><div class="row sp"><h3 style="font-size:24px">${esc(p.name)}</h3><span class="st ${p.active?'entregue':''}">${p.active?'À venda':'Pausado'}</span></div><p class="soft">${p.options.map(o=>esc(o.label)+' '+brl(o.price)).join(' · ')||'Sem preço: aparece como "sob consulta"'}</p><div class="row"><button class="g" data-a="edit" data-id="${esc(p.id)}">Editar</button><button class="g" data-a="pause" data-id="${esc(p.id)}">${p.active?'Pausar':'Pôr à venda'}</button></div></div></article>`).join('')}`;
+}
+async function load(force){if(!api.authed())return panel();try{const[o,m,p]=await Promise.all([api.orders(),api.moves(),api.products()]),s=JSON.stringify([o,m,p]);if(s==sig&&!force)return;
+  const known=new Set(O.map(x=>x.id+x.status)),fresh=sig&&o.some(x=>x.status=='conferir'&&!known.has(x.id+x.status));sig=s;O=o;M=m;P=p;if(fresh)toast('Chegou pedido com Pix a conferir');
+  if(document.activeElement?.id=='b-q'&&$('ol')){tabs();olist()}else panel()}catch(e){toast(e.message);if(!api.authed())panel()}}
+let photo='';
+function dlg(h){$('dgb').innerHTML=h;$('dg').open||$('dg').showModal()}
+const optRow=o=>`<div class="or" style="display:grid;grid-template-columns:1fr 110px 44px;gap:8px" data-id="${esc(o.id)}"><input aria-label="Opção" placeholder="Unidade" maxlength="30" value="${esc(o.label)}"><input aria-label="Preço em reais" inputmode="decimal" placeholder="0,00" value="${o.price?(o.price/100).toFixed(2).replace('.',','):''}"><button type="button" class="g" style="padding:0" data-a="oprm" aria-label="Remover opção">×</button></div>`;
+function edit(id){const p=P.find(x=>x.id==id)||{id:'',name:'',descr:'',photo:'',options:[{id:'a',label:'Unidade',price:0}]};photo=p.photo;
+  dlg(`<h2 style="font-size:30px">${id?'Editar produto':'Novo produto'}</h2><form id="pf" class="col" data-id="${esc(id)}"><label>Nome<input id="p-n" required maxlength="60" value="${esc(p.name)}"></label><label>Descrição<input id="p-d" maxlength="100" value="${esc(p.descr)}"></label><label>Foto<input id="p-f" type="file" accept="image/*"></label><img id="p-i" alt="" src="${esc(photo)}" style="width:140px;border-radius:8px" ${photo?'':'hidden'}><div class="col" style="gap:8px"><b>Opções e preços</b><div id="os" class="col" style="gap:8px">${p.options.map(optRow).join('')}</div><button type="button" class="g" data-a="opadd">Adicionar opção</button></div><p class="err" id="p-err"></p><button>Salvar produto</button><button type="button" class="g" data-a="dclose">Fechar</button>${id?`<button type="button" class="r" data-a="delprod" data-id="${esc(id)}">Excluir produto</button>`:''}</form>`)}
+let armed=null;const sure=(b,t)=>{if(armed==b){armed=null;return true}armed=b;const old=b.textContent;b.textContent=t;setTimeout(()=>{if(armed==b)armed=null;if(b.isConnected)b.textContent=old},4000);return false};
+
+/* ---------- ações ---------- */
+const act={
+ opt:d=>{pick[d.p]=d.o;grid()},add:d=>{cart[d.k]=Math.min(50,(cart[d.k]||0)+1);bar();toast('Adicionado ao carrinho')},
+ q:d=>{const n=Math.min(50,(cart[d.k]||0)+ +d.n);n>0?cart[d.k]=n:delete cart[d.k];bar();cx()},
+ cart:()=>open('cart'),toform:()=>open('form'),close:()=>$('cx').close(),dclose:()=>$('dg').close(),
+ track:()=>open(last.status=='aguardando'?'pix':'done'),
+ copy:async()=>{try{await navigator.clipboard.writeText($('cola').textContent);toast('Código copiado. Cole no app do banco.')}catch{getSelection().selectAllChildren($('cola'));toast('Segure no código para copiar')}},
+ zoom:d=>{$('zi').src=d.s;$('zoom').showModal()},zclose:()=>$('zoom').close(),
+ tab:d=>{tab=d.t;panel()},logout:()=>{api.logout();O=[];M=[];sig='';panel()},
+ st:async(d,b)=>{b.disabled=true;await api.setStatus(d.id,{status:d.s,...(d.s=='pago'?{paid_at:new Date().toISOString()}:{})});toast(ST[d.s]);await load(true)},
+ cancel:async(d,b)=>{if(sure(b,'Toque para confirmar')){await api.setStatus(d.id,{status:'cancelado'});await load(true)}},
+ move:d=>dlg(`<h2 style="font-size:30px">Lançar ${d.k=='saida'?'saída':'entrada'}</h2><form id="mf" class="col" data-k="${d.k}"><label>Valor em reais<input id="m-v" inputmode="decimal" required placeholder="0,00"></label><label>Descrição<input id="m-d" required maxlength="80" placeholder="${d.k=='saida'?'Compra de estoque':'Venda em dinheiro'}"></label><p class="err" id="m-err"></p><button>Salvar</button><button type="button" class="g" data-a="dclose">Fechar</button></form>`),
+ delmove:async(d,b)=>{if(sure(b,'Confirmar')){await api.delMove(d.id);await load(true)}},
+ edit:d=>edit(d.id),pause:async d=>{const p=P.find(x=>x.id==d.id);await api.saveProduct({...p,active:!p.active});await load(true)},
+ opadd:()=>$('os').insertAdjacentHTML('beforeend',optRow({id:uid().slice(0,8),label:'',price:0})),oprm:(d,b)=>b.closest('.or').remove(),
+ delprod:async(d,b)=>{if(sure(b,'Toque para excluir de vez')){await api.delProduct(d.id);$('dg').close();await load(true)}},
+ clear:async()=>{for(const o of await api.orders())if(o.code.startsWith('EX'))await api.setStatus(o.id,{status:'cancelado',code:'EX0',gone:1});const x=ls.get('demo3',null);if(x){x.orders=x.orders.filter(o=>!o.gone);ls.set('demo3',x);location.reload()}}
+};
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#paid')){const o=last;try{o.status=await api.claim(o.token)||'conferir';ls.set('last',o);setTimeout(()=>open('done'),400)}catch(x){toast('Não registrou o pagamento: '+x.message+' Toque de novo.')}return}
+  const b=e.target.closest('[data-a]');if(!b)return;try{await act[b.dataset.a](b.dataset,b)}catch(x){b.disabled=false;toast(x.message)}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=e.submitter;b&&(b.disabled=true);let er;try{
+  if(f.id=='fo'){er='f-err';const w={name:$('f-name').value.trim(),bloco:$('f-bloco').value.trim(),ap:$('f-ap').value.trim(),phone:$('f-phone').value.replace(/\D/g,'')};if(w.name.length<2||!w.bloco||!w.ap)throw Error('Preencha nome, bloco e apartamento.');if(w.phone&&!/^(55)?\d{10,11}$/.test(w.phone))throw Error('Confira o WhatsApp com DDD, ou deixe em branco.');ls.set('who',w);
+    last=await api.createOrder({...w,items:Object.keys(cart).filter(find).map(k=>({product:k.split('|')[0],option:k.split('|')[1],qty:cart[k]}))});ls.set('last',last);cart={};bar();open('pix')}
+  if(f.id=='lg'){er='l-err';const m=$('l-e').value.trim(),p=$('l-p').value;if(b?.value=='new'&&!await api.signup(m,p))throw Error('Enviamos um link para seu e-mail. Abra o link e depois entre aqui.');await api.login(m,p);await load(true)}
+  if(f.id=='mf'){er='m-err';const a=cents($('m-v').value);if(!a)throw Error('Digite um valor maior que zero.');await api.addMove({kind:f.dataset.k,amount:a,descr:$('m-d').value.trim()});$('dg').close();await load(true)}
+  if(f.id=='pf'){er='p-err';const old=P.find(x=>x.id==f.dataset.id),options=[...document.querySelectorAll('.or')].map(r=>({id:r.dataset.id,label:r.children[0].value.trim()||'Unidade',price:cents(r.children[1].value)})).filter(o=>o.price>0);
+    await api.saveProduct({id:old?.id||uid(),pos:old?.pos??Math.max(0,...P.map(p=>p.pos))+1,active:old?.active??true,name:$('p-n').value.trim(),descr:$('p-d').value.trim(),photo,options});$('dg').close();toast('Produto salvo');await load(true)}
+}catch(x){er&&$(er)?$(er).textContent=x.message:toast(x.message)}finally{b&&(b.disabled=false)}});
+document.addEventListener('input',e=>{if(e.target.id=='b-q'){busca=e.target.value;olist()}});
+document.addEventListener('change',e=>{if(e.target.id=='b-f'){flt=e.target.value;olist()}
+  if(e.target.id=='p-f'&&e.target.files[0]){const u=URL.createObjectURL(e.target.files[0]),i=new Image;i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1000/i.width);c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.8);$('p-i').src=photo;$('p-i').hidden=false;URL.revokeObjectURL(u)};i.onerror=()=>$('p-err').textContent='Não consegui abrir essa foto. Use JPG ou PNG.';i.src=u}});
+async function route(){if(location.hash.includes('access_token'))history.replaceState(null,'','#painel');const a=location.hash=='#painel';$('cx').close();$('dg').close();$('shop').hidden=a;$('panel').hidden=!a;document.body.classList.toggle('adm',a);scrollTo(0,0);if(a)load(true);else{tabs();try{P=await api.products();grid()}catch(e){$('grid').innerHTML=`<p>${esc(e.message)}</p>`}}}
+$('demo').hidden=LIVE;addEventListener('hashchange',route);route();if(last)poll();
+setInterval(()=>{if(document.hidden)return;if(!$('panel').hidden){if(api.authed()&&!$('dg').open&&!armed)load()}else poll()},15000);
+}
+</script></body></html>
