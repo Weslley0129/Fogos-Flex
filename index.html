@@ -56,6 +56,7 @@ dialog::backdrop{background:#03051acc}dialog>div{padding:20px;display:grid;gap:1
 .opts button[aria-pressed=true]{background:#fff;color:#12153a;border-color:#fff}
 .off{opacity:.65}
 @media(max-width:560px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p>div{padding:12px 10px;gap:10px}.p h3{font-size:23px}.p .soft{font-size:14px;line-height:1.35}.opts{gap:6px}.opts button{flex:1 1 100%;font-size:14px;padding:6px}.price{border-radius:3px;box-shadow:0 0 14px #e3122b99;font-size:28px;padding:4px 8px 5px}.p .buy{display:grid;justify-content:stretch}.p .buy button,.p .buy .btn{width:100%}.p .price{border-radius:3px;box-shadow:0 0 14px #e3122b99;justify-self:start;margin-left:3px}}
+.kit{grid-column:1/-1;border-color:var(--gold);box-shadow:0 0 6px #ffd21f,0 0 22px #ff9a4a88}.kit>div{padding:22px 18px!important;text-align:center;align-items:center}
 #bar{position:fixed;inset:auto 0 0;background:linear-gradient(90deg,#b3061c,#f01c34);box-shadow:0 -4px 24px #e3122b88;z-index:5;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
 #bar button{background:#fff}
 footer{background:var(--deep);padding-block:28px 110px;font-size:15px}footer a{color:var(--gold)}
@@ -65,7 +66,7 @@ footer{background:var(--deep);padding-block:28px 110px;font-size:15px}footer a{c
 #cola{font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:var(--night);padding:10px;border-radius:8px;max-height:84px;overflow:auto}
 </style>
 <header id="hero"><div class="w"><div class="row sp"><span class="brand">Loja Alecrim</span><button class="g" id="track" data-a="track" hidden>Meu pedido</button></div>
-<div class="hg"><div class="col" style="justify-items:inherit"><h1><span>Fogos de</span><span>artifício</span></h1><p class="sub">Alegria, cor e diversão em qualquer ocasião!</p><p class="ds">Escolha, pague no Pix e receba no seu apartamento. Entrega só para moradores do Condomínio Flex.</p><div class="bd"><span>Qualidade garantida</span><span>Pague no Pix</span><span>Entrega no seu bloco</span></div></div><img src="fotos/vitrine.webp" width="1400" height="800" alt="Fogos da loja sobre um pódio iluminado"></div></div></header>
+<div class="hg"><div class="col" style="justify-items:inherit"><h1><span>Fogos de</span><span>artifício</span></h1><p class="sub">Alegria, cor e diversão em qualquer ocasião!</p><p class="ds">Escolha, pague no Pix e receba no seu apartamento. Entrega só para moradores do Condomínio Flex.</p><div class="bd"><span>Qualidade garantida</span><span>Pague no Pix</span><span>Entrega no seu bloco</span></div></div><img src="fotos/vitrine2.webp" width="1000" height="582" alt="Fogos da loja sobre um pódio iluminado"></div></div></header>
 <div class="w"><div id="grid"></div></div>
 <footer><div class="w col"><p>Venda somente para maiores de 18 anos. Use em área aberta, longe de pessoas, animais e rede elétrica. Nunca reacenda um fogo que falhou.</p>
 <p>Imagens ilustrativas. Marca e embalagem podem variar.</p>
@@ -189,11 +190,12 @@ const find=k=>{const[a,b]=k.split('|'),p=P.find(x=>x.id==a&&x.active),o=p?.optio
 const total=()=>Object.entries(cart).reduce((t,[k,q])=>{const x=find(k);return t+(x?x.o.price*q:0)},0);
 const units=()=>Object.entries(cart).reduce((t,[k,q])=>t+(find(k)?q:0),0);
 function bar(){const n=units();$('bar').hidden=!n;$('barT').textContent=n+(n>1?' itens · ':' item · ')+brl(total());ls.set('cart',cart);$('track').hidden=!last}
+const KIT=`<article class="p kit"><div><div><h3>Procurando algo especial para o Ano Novo?</h3><p>Fale com a gente e monte seu kit de fogos de efeito visual, sem estampido.</p></div><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(WA,'Olá, Loja Alecrim! Quero montar um kit de fogos de efeito visual, sem estampido.'))}">Chamar no WhatsApp</a></div></article>`;
 function grid(){
-  $('grid').innerHTML=P.map(p=>{const has=p.active&&p.options.length,o=has&&(p.options.find(x=>x.id==pick[p.id])||p.options[0]);
+  $('grid').innerHTML=P.filter(p=>p.active).map(p=>{const has=p.active&&p.options.length,o=has&&(p.options.find(x=>x.id==pick[p.id])||p.options[0]);
     return`<article class="p ${p.active?'':'off'}"><button class="ph" data-a="zoom" data-s="${esc(p.photo)}" aria-label="Ampliar foto de ${esc(p.name)}"><img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></button><div><div><h3>${esc(p.name)}</h3><p class="soft">${esc(p.descr)}</p></div>
     ${has&&(p.options.length>1||p.options[0].label!='Unidade')?`<div class="opts">${p.options.map(x=>`<button data-a="opt" data-p="${esc(p.id)}" data-o="${esc(x.id)}" aria-pressed="${x==o}">${esc(x.label)}</button>`).join('')}</div>`:''}
-    <div class="buy row sp">${has?`<span class="price num">${brl(o.price)}</span><button data-a="add" data-k="${esc(p.id+'|'+o.id)}">Adicionar</button>`:!p.active?'<b>Indisponível</b>':`<span>Preço sob consulta</span><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(WA,'Olá! Qual o preço de '+p.name+'?'))}">Perguntar</a>`}</div></div></article>`}).join('')||'<p>Nenhum produto disponível agora.</p>';bar()}
+    <div class="buy row sp">${has?`<span class="price num">${brl(o.price)}</span><button data-a="add" data-k="${esc(p.id+'|'+o.id)}">Adicionar</button>`:!p.active?'<b>Indisponível</b>':`<span>Preço sob consulta</span><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(WA,'Olá! Qual o preço de '+p.name+'?'))}">Perguntar</a>`}</div></div></article>`}).join('')+KIT;bar()}
 function cx(){
   const b=$('cxb'),head=t=>`<div class="row sp"><h2 style="font-size:34px">${t}</h2><button class="g" data-a="close">Fechar</button></div>`;
   if(step=='cart'){const ks=Object.keys(cart).filter(find);
