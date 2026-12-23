@@ -22,6 +22,7 @@ button.r{background:var(--red);color:#fff}.btn.wa{background:#1fa855;color:#fff}
 :focus-visible{outline:3px solid #6f8bff;outline-offset:2px}
 input,select{font:16px Barlow,sans-serif;width:100%;min-height:46px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--night);color:var(--ink)}
 label{display:block;font-weight:600;font-size:15px}label>input,label>select{margin-top:4px;font-weight:400}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px 14px;margin:0;display:grid;gap:12px}legend{font-weight:600;font-size:15px;padding:0 6px}.pk{border:2px solid var(--gold);border-radius:8px;padding:12px 14px}
 label.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500}label.ck input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--red)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.col{display:grid;gap:14px}
 .soft{color:var(--soft)}.err{color:#ff8b95;font-weight:600}.adm .err{color:#b3001b}[hidden]{display:none!important}
@@ -71,7 +72,7 @@ footer{background:var(--deep);padding-block:28px 110px;font-size:15px}footer a{c
 #cola{font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:var(--night);padding:10px;border-radius:8px;max-height:84px;overflow:auto}
 </style>
 <header id="hero"><div class="w"><div class="row sp"><span class="brand">Loja Alecrim</span><button class="g" id="track" data-a="track" hidden>Meu pedido</button></div>
-<div class="hg"><div class="col" style="justify-items:inherit"><h1><span>Fogos de</span><span>artifício</span></h1><p class="sub">Alegria, cor e diversão em qualquer ocasião!</p><p class="ds">Escolha, pague no Pix e receba no seu apartamento. Entrega só para moradores do Condomínio Flex.</p><div class="bd"><span>Qualidade garantida</span><span>Pague no Pix</span><span>Entrega no seu bloco</span></div></div><img src="fotos/vitrine2.webp" width="1000" height="582" alt="Fogos da loja sobre um pódio iluminado"></div></div></header>
+<div class="hg"><div class="col" style="justify-items:inherit"><h1><span>Fogos de</span><span>artifício</span></h1><p class="sub">Alegria, cor e diversão em qualquer ocasião!</p><p class="ds">Escolha, pague no Pix e receba no seu apartamento. Entrega ou retirada só para moradores do Condomínio Flex.</p><div class="bd"><span>Qualidade garantida</span><span>Pague no Pix</span><span>Entrega no seu bloco</span></div></div><img src="fotos/vitrine2.webp" width="1000" height="582" alt="Fogos da loja sobre um pódio iluminado"></div></div></header>
 <div class="w"><div id="grid"></div></div>
 <footer><div class="w col"><p>Venda somente para maiores de 18 anos. Use em área aberta, longe de pessoas, animais e rede elétrica. Nunca reacenda um fogo que falhou.</p>
 <p>Imagens ilustrativas. Marca e embalagem podem variar.</p>
@@ -148,7 +149,7 @@ const Demo=(()=>{
   let d=ls.get('demo3',null)||{products:SEED,orders:demoOrders(),moves:[]};const sv=()=>ls.set('demo3',d),cp=x=>structuredClone(x);
   return{products:async()=>cp(d.products),
   async createOrder(o){let total=0;const items=o.items.map(i=>{const p=d.products.find(x=>x.id==i.product&&x.active),y=p?.options.find(x=>x.id==i.option);if(!y)throw Error('Um produto saiu de venda. Atualize o carrinho.');total+=y.price*i.qty;return{name:p.name,label:y.label,price:y.price,qty:i.qty}});
-    const r={id:uid(),token:uid(),code:'FX'+uid().slice(0,6).toUpperCase(),created_at:new Date().toISOString(),paid_at:null,name:o.name,ap:o.ap,bloco:o.bloco,phone:o.phone,items,total,status:'aguardando'};d.orders.unshift(r);sv();return cp(r)},
+    const r={id:uid(),token:uid(),code:'FX'+uid().slice(0,6).toUpperCase(),created_at:new Date().toISOString(),paid_at:null,name:o.name,ap:o.ap,bloco:o.bloco,phone:o.phone,items,total,status:'aguardando',...(o.pickup?{pickup:true,address:'Endereço de exemplo',contact:'Exemplo'}:{})};d.orders.unshift(r);sv();return cp(r)},
   async claim(t){const o=d.orders.find(x=>x.token==t);if(o?.status=='aguardando'){o.status='conferir';sv()}return o?.status},
   async status(t){return d.orders.find(x=>x.token==t)?.status},
   authed:()=>true,orders:async()=>cp(d.orders),moves:async()=>cp(d.moves),
@@ -165,7 +166,7 @@ const Live=(()=>{
     const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok){if(auth&&r.status==401)keep(null);throw Error(j?.message||j?.msg||j?.error_description||'Erro '+r.status)}return j};
   const db=(p,m,b,h)=>call('/rest/v1/'+p,m,b,true,h),rpc=(f,b)=>call('/rest/v1/rpc/'+f,'POST',b);
   return{products:()=>call('/rest/v1/products?select=*&order=pos'),
-  createOrder:o=>rpc('create_order',{p_name:o.name,p_ap:o.ap,p_bloco:o.bloco,p_phone:o.phone,p_items:o.items}),
+  createOrder:o=>rpc(o.pickup?'create_pickup_order':'create_order',{p_name:o.name,p_ap:o.ap,p_bloco:o.bloco,p_phone:o.phone,p_items:o.items}),
   claim:t=>rpc('claim_paid',{p_token:t}),status:t=>rpc('order_status',{p_token:t}),
   authed:()=>!!s,
   async login(email,password){keep(await call('/auth/v1/token?grant_type=password','POST',{email,password}));if(!await db('rpc/is_admin','POST',{})){keep(null);throw Error('Este e-mail não é administrador.')}},
@@ -187,7 +188,8 @@ function pixCode(total,code){
 }
 const lines=o=>o.items.map(i=>`${i.qty}x ${i.name}${i.label?' ('+i.label.toLowerCase()+')':''}`);
 const waLink=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
-const waOrder=o=>waLink(WA,`Olá, Loja Alecrim! Fiz o Pix do pedido *${o.code}*.\n\n${lines(o).join('\n')}\n\n*Total: ${brl(o.total)}*\nNome: ${o.name}\nBloco: ${o.bloco} · Ap: ${o.ap}\nCondomínio Flex\n\nVou enviar o comprovante aqui.`);
+const place=o=>o.pickup&&o.address?`<div class="pk"><b>Retirada</b><br>${esc(o.address)}<br>Falar com ${esc(o.contact)}<br><span class="soft">Combine o horário pelo WhatsApp antes de ir.</span></div>`:'';
+const waOrder=o=>waLink(WA,`Olá, Loja Alecrim! Fiz o Pix do pedido *${o.code}*.\n\n${lines(o).join('\n')}\n\n*Total: ${brl(o.total)}*\nNome: ${o.name}\nBloco: ${o.bloco} · Ap: ${o.ap}\nCondomínio Flex\n${o.pickup?'*Vou retirar no local*':'Entregar no apartamento'}\n\nVou enviar o comprovante aqui.`);
 
 /* ---------- loja ---------- */
 let P=[],pick={},cart=ls.get('cart',{}),last=ls.get('last',null),step='cart';
@@ -209,14 +211,15 @@ function cx(){
     b.innerHTML=head('Entrega')+`<form id="fo" class="col"><label>Nome<input id="f-name" required minlength="2" maxlength="80" autocomplete="name" value="${esc(f.name)}"></label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label>Bloco<input id="f-bloco" required maxlength="20" value="${esc(f.bloco)}"></label><label>Apartamento<input id="f-ap" required maxlength="10" value="${esc(f.ap)}"></label></div>
     <label>Seu WhatsApp (opcional)<input id="f-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="11 90000-0000" value="${esc(f.phone)}"></label>
+    <fieldset><legend>Como quer receber?</legend><label class="ck"><input type="radio" name="how" id="f-ent" ${f.pickup?'':'checked'}>Entregar no meu apartamento</label><label class="ck"><input type="radio" name="how" id="f-ret" ${f.pickup?'checked':''}><span>Retirar no bloco B<br><span class="soft">O endereço completo aparece no pedido.</span></span></label></fieldset>
     <label class="ck"><input type="checkbox" id="f-flex" required>Moro no Condomínio Flex</label><label class="ck"><input type="checkbox" id="f-18" required>Tenho 18 anos ou mais</label>
     <p class="err" id="f-err" role="alert"></p><button id="f-go">Pagar ${brl(total())} com Pix</button><button type="button" class="g" data-a="cart">Voltar ao carrinho</button></form>`}
   else if(step=='pix'){const o=last,code=pixCode(o.total,o.code),q=qrcode(0,'M');q.addData(code);q.make();
     b.innerHTML=head('Pague com Pix')+`<p>Pedido <b>${esc(o.code)}</b> · <b class="num">${brl(o.total)}</b></p><div id="qr">${q.createSvgTag({scalable:true,margin:2})}</div>
-    <button data-a="copy">Copiar código Pix</button><div id="cola">${esc(code)}</div><p class="soft">Ou use a chave de telefone ${PIX.show}. Confira o nome de quem recebe antes de pagar.</p>
+    <button data-a="copy">Copiar código Pix</button><div id="cola">${esc(code)}</div><p class="soft">Ou use a chave de telefone ${PIX.show}. Confira o nome de quem recebe antes de pagar.</p>${place(o)}
     <a class="btn wa" id="paid" target="_blank" rel="noopener" href="${esc(waOrder(o))}">Já paguei, avisar no WhatsApp</a>`}
-  else{const o=last,s=o.status,msg={conferir:'Estamos conferindo seu Pix.',pago:'Pix confirmado! Estamos separando seus fogos.',entrega:'Seu pedido está a caminho.',entregue:'Pedido entregue. Boa festa!',cancelado:'Este pedido foi cancelado. Fale com a loja no WhatsApp.'}[s]||'';
-    b.innerHTML=head('Seu pedido')+`<p style="font-size:20px"><b>${esc(msg)}</b></p><div>${lines(o).map(l=>`<div class="it"><span>${esc(l)}</span></div>`).join('')}</div><p>Pedido ${esc(o.code)} · <b>${brl(o.total)}</b><br>${esc(o.name)}, bloco ${esc(o.bloco)}, ap ${esc(o.ap)}</p>
+  else{const o=last,s=o.status,msg={conferir:'Estamos conferindo seu Pix.',pago:'Pix confirmado! Estamos separando seus fogos.',entrega:o.pickup?'Seu pedido está pronto para retirar.':'Seu pedido está a caminho.',entregue:o.pickup?'Pedido retirado. Boa festa!':'Pedido entregue. Boa festa!',cancelado:'Este pedido foi cancelado. Fale com a loja no WhatsApp.'}[s]||'';
+    b.innerHTML=head('Seu pedido')+`<p style="font-size:20px"><b>${esc(msg)}</b></p><div>${lines(o).map(l=>`<div class="it"><span>${esc(l)}</span></div>`).join('')}</div><p>Pedido ${esc(o.code)} · <b>${brl(o.total)}</b><br>${esc(o.name)}, bloco ${esc(o.bloco)}, ap ${esc(o.ap)}</p>${place(o)}
     <a class="btn wa" target="_blank" rel="noopener" href="${esc(waOrder(o))}">Enviar comprovante no WhatsApp</a><button class="g" data-a="close">Voltar à loja</button>`}
 }
 function open(s){step=s;cx();const d=$('cx');d.open||d.showModal();d.scrollTop=0}
@@ -230,10 +233,10 @@ const pill=s=>`<span class="st ${s}">${ST[s]}</span>`;
 const same=(a,b)=>new Date(a).toDateString()==new Date(b).toDateString();
 function tabs(){const n=O.filter(o=>o.status=='conferir').length;$('tabs').innerHTML=api.authed()?Object.entries(TABS).map(([k,v])=>`<button role="tab" data-a="tab" data-t="${k}" aria-selected="${k==tab}">${v}${k=='pedidos'&&n?` (${n})`:''}</button>`).join(''):'';$('out').hidden=!LIVE||!api.authed();document.title=(n&&!$('panel').hidden?`(${n}) `:'')+'Loja Alecrim'}
 function card(o){
-  const nx={aguardando:['pago','Confirmar Pix'],conferir:['pago','Confirmar Pix'],pago:['entrega','Saiu para entrega'],entrega:['entregue','Marcar entregue']}[o.status];
-  const t={pago:'Pix confirmado! Já estamos separando seu pedido',entrega:'Seu pedido saiu para entrega',entregue:'Pedido entregue. Obrigado'}[o.status]||'Recebemos seu pedido';
+  const nx={aguardando:['pago','Confirmar Pix'],conferir:['pago','Confirmar Pix'],pago:['entrega',o.pickup?'Pronto para retirar':'Saiu para entrega'],entrega:['entregue',o.pickup?'Marcar retirado':'Marcar entregue']}[o.status];
+  const t={pago:'Pix confirmado! Já estamos separando seu pedido',entrega:o.pickup?'Seu pedido está pronto para retirar':'Seu pedido saiu para entrega',entregue:o.pickup?'Pedido retirado. Obrigado':'Pedido entregue. Obrigado'}[o.status]||'Recebemos seu pedido';
   let ph=o.phone.replace(/\D/g,'');if(ph&&ph.length<=11)ph='55'+ph;
-  return`<article class="box o"><div class="row sp"><h3>Bloco ${esc(o.bloco)} · Ap ${esc(o.ap)}</h3>${pill(o.status)}</div><p>${esc(o.name)} <span class="soft">· ${esc(o.code)} · ${when(o.created_at)}</span></p><p>${lines(o).map(esc).join('<br>')}</p>
+  return`<article class="box o"><div class="row sp"><h3>Bloco ${esc(o.bloco)} · Ap ${esc(o.ap)}</h3><div class="row">${o.pickup?'<span class="st">Retirada</span>':''}${o.pickup&&o.status=='entrega'?'<span class="st entrega">Pronto para retirar</span>':pill(o.status)}</div></div><p>${esc(o.name)} <span class="soft">· ${esc(o.code)} · ${when(o.created_at)}</span></p><p>${lines(o).map(esc).join('<br>')}</p>
   <div class="row sp"><b class="num" style="font-size:20px">${brl(o.total)}</b><div class="row">${nx?`<button data-a="st" data-id="${esc(o.id)}" data-s="${nx[0]}">${nx[1]}</button>`:''}${ph?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(ph,`Olá, ${o.name}! ${t} (${o.code}, ${brl(o.total)}).`))}">WhatsApp</a>`:''}${['entregue','cancelado'].includes(o.status)?'':`<button class="g" data-a="cancel" data-id="${esc(o.id)}">Cancelar</button>`}</div></div></article>`}
 function olist(){const q=busca.toLowerCase(),F={abertos:o=>['conferir','pago','entrega'].includes(o.status),aguardando:o=>o.status=='aguardando',entregue:o=>o.status=='entregue',cancelado:o=>o.status=='cancelado',todos:()=>1};
   const l=O.filter(o=>F[flt](o)&&(!q||[o.name,o.code,'bloco '+o.bloco,'ap '+o.ap].join(' ').toLowerCase().includes(q)));$('ol').innerHTML=l.slice(0,200).map(card).join('')||'<p class="soft">Nenhum pedido aqui.</p>'}
@@ -276,7 +279,7 @@ const act={
  copy:async()=>{try{await navigator.clipboard.writeText($('cola').textContent);toast('Código copiado. Cole no app do banco.')}catch{getSelection().selectAllChildren($('cola'));toast('Segure no código para copiar')}},
  zoom:d=>{$('zi').src=d.s;$('zoom').showModal()},zclose:()=>$('zoom').close(),
  tab:d=>{tab=d.t;panel()},logout:()=>{api.logout();O=[];M=[];sig='';panel()},
- st:async(d,b)=>{b.disabled=true;await api.setStatus(d.id,{status:d.s,...(d.s=='pago'?{paid_at:new Date().toISOString()}:{})});toast(ST[d.s]);await load(true)},
+ st:async(d,b)=>{b.disabled=true;await api.setStatus(d.id,{status:d.s,...(d.s=='pago'?{paid_at:new Date().toISOString()}:{})});toast('Pedido atualizado');await load(true)},
  cancel:async(d,b)=>{if(sure(b,'Toque para confirmar')){await api.setStatus(d.id,{status:'cancelado'});await load(true)}},
  move:d=>dlg(`<h2 style="font-size:30px">Lançar ${d.k=='saida'?'saída':'entrada'}</h2><form id="mf" class="col" data-k="${d.k}"><label>Valor em reais<input id="m-v" inputmode="decimal" required placeholder="0,00"></label><label>Descrição<input id="m-d" required maxlength="80" placeholder="${d.k=='saida'?'Compra de estoque':'Venda em dinheiro'}"></label><p class="err" id="m-err"></p><button>Salvar</button><button type="button" class="g" data-a="dclose">Fechar</button></form>`),
  delmove:async(d,b)=>{if(sure(b,'Confirmar')){await api.delMove(d.id);await load(true)}},
@@ -289,7 +292,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('#paid')){const o=last;try{o.status=await api.claim(o.token)||'conferir';ls.set('last',o);setTimeout(()=>open('done'),400)}catch(x){toast('Não registrou o pagamento: '+x.message+' Toque de novo.')}return}
   const b=e.target.closest('[data-a]');if(!b)return;try{await act[b.dataset.a](b.dataset,b)}catch(x){b.disabled=false;toast(x.message)}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=e.submitter;b&&(b.disabled=true);let er;try{
-  if(f.id=='fo'){er='f-err';const w={name:$('f-name').value.trim(),bloco:$('f-bloco').value.trim(),ap:$('f-ap').value.trim(),phone:$('f-phone').value.replace(/\D/g,'')};if(w.name.length<2||!w.bloco||!w.ap)throw Error('Preencha nome, bloco e apartamento.');if(w.phone&&!/^(55)?\d{10,11}$/.test(w.phone))throw Error('Confira o WhatsApp com DDD, ou deixe em branco.');ls.set('who',w);
+  if(f.id=='fo'){er='f-err';const w={name:$('f-name').value.trim(),bloco:$('f-bloco').value.trim(),ap:$('f-ap').value.trim(),phone:$('f-phone').value.replace(/\D/g,''),pickup:$('f-ret').checked};if(w.name.length<2||!w.bloco||!w.ap)throw Error('Preencha nome, bloco e apartamento.');if(w.phone&&!/^(55)?\d{10,11}$/.test(w.phone))throw Error('Confira o WhatsApp com DDD, ou deixe em branco.');ls.set('who',w);
     last=await api.createOrder({...w,items:Object.keys(cart).filter(find).map(k=>({product:k.split('|')[0],option:k.split('|')[1],qty:cart[k]}))});ls.set('last',last);cart={};bar();open('pix')}
   if(f.id=='lg'){er='l-err';const m=$('l-e').value.trim(),p=$('l-p').value;if(b?.value=='new'&&!await api.signup(m,p))throw Error('Enviamos um link para seu e-mail. Abra o link e depois entre aqui.');await api.login(m,p);await load(true)}
   if(f.id=='mf'){er='m-err';const a=cents($('m-v').value);if(!a)throw Error('Digite um valor maior que zero.');await api.addMove({kind:f.dataset.k,amount:a,descr:$('m-d').value.trim()});$('dg').close();await load(true)}
